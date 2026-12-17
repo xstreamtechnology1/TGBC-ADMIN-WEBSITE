@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Throne of Grace Bible Church - Church Communications Centre</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Initial Application Loading Overlay -->
+  <div id="initial-loader" style="display: none;">
+    <div class="spinner"></div>
+    <p style="margin-top: 16px; font-size: 14px; letter-spacing: 0.5px; color: #D4AF37;">Connecting to Throne of Grace Admin Portal...</p>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="church-emblem">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/>
+          </svg>
+        </div>
+        <h1>Throne of Grace Bible Church</h1>
+        <p>Administrator Portal</p>
+      </div>
+
+      <div class="login-body">
+        <div id="login-alert" class="alert-message alert-danger">
+          <svg style="width:18px; height:18px; fill:currentColor; flex-shrink:0;" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span id="login-alert-text">Error message goes here</span>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Administrator Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <input type="email" id="login-email" class="form-control" placeholder="admin@example.com" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper" style="position: relative;">
+              <svg class="input-icon" viewBox="0 0 24 24">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••••••" required autocomplete="current-password" style="padding-right: 42px;">
+              <button type="button" id="toggle-password-btn" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-secondary); padding: 4px; display: flex; align-items: center;" title="Show / Hide Password">
+                <svg id="eye-icon-show" viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                </svg>
+                <svg id="eye-icon-hide" viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor; display: none;">
+                  <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.44-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-1.92l2.36 2.36c.04-.14.07-.29.07-.44 0-1.66-1.34-3-3-3-.15 0-.3.03-.44.07z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-btn" class="btn-primary">
+            <div class="btn-spinner"></div>
+            <span class="btn-text">Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <p>© 2026 Throne of Grace Bible Church • Secure Admin Access</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD MAIN SCREEN -->
+  <div id="dashboard-screen" class="screen">
+    <!-- Header -->
+    <header class="dash-header">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2>Throne of Grace Bible Church</h2>
+          <p>Communications Centre</p>
+        </div>
+      </div>
+
+      <div class="header-user-section">
+        <div class="user-badge">
+          <div class="user-avatar" id="user-avatar-initial">A</div>
+          <span class="user-email" id="user-email-display">admin@example.com</span>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Sign Out">
+          <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24">
+            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="dash-body">
+      <!-- Sidebar Nav -->
+      <nav class="dash-sidebar">
+        <button class="nav-item active" id="nav-overview">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8v-10h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard Overview
+        </button>
+        <button class="nav-item" id="nav-announcements" title="Announcement Management">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+          </svg>
+          Announcements
+        </button>
+        <button class="nav-item" id="nav-sermons" title="Video Sermons Management">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+          Video Sermons
+        </button>
+        <button class="nav-item" id="nav-admins" title="Administrators Management">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          Admins Management
+        </button>
+        <button class="nav-item" id="nav-notifications" title="Notification Composer">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          Notification Composer
+        </button>
+        <button class="nav-item" id="nav-logs" title="Admin Activity Logs">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          Activity Logs
+        </button>
+      </nav>
+
+      <!-- Content Area -->
+      <main class="dash-content">
+        <!-- Status Toast Banner -->
+        <div id="toast-banner" class="toast-banner">
+          <span id="toast-text">Action completed successfully.</span>
+        </div>
+
+        <!-- ==================== VIEW 1: DASHBOARD OVERVIEW ==================== -->
+        <div id="view-overview" class="tab-view active">
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <h1 id="welcome-user-text">Welcome back, Administrator</h1>
+            <p id="welcome-date-text">Connected to Firebase Project: throne-app-project</p>
+          </div>
+
+          <!-- Metric / Status Cards Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Firebase Project</h3>
+                <p>throne-app-project</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon gold">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Total Announcements</h3>
+                <p id="total-announcements-count">--</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Published to App</h3>
+                <p id="published-announcements-count">--</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Card -->
+          <div class="content-card">
+            <div class="content-card-header">
+              <h2>Communications Management</h2>
+              <span class="badge badge-success">Administrator Active</span>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+              <p style="margin-bottom: 16px;">
+                As an authorized church administrator, you can manage real-time announcements for the Throne of Grace Bible Church Android mobile app and compose push notifications targeting subscribers.
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button id="btn-quick-create" class="btn-action primary">
+                  + Create Announcement
+                </button>
+                <button id="btn-quick-compose" class="btn-action secondary">
+                  Compose Push Notification
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2: ANNOUNCEMENTS MANAGEMENT ==================== -->
+        <div id="view-announcements" class="tab-view">
+          <div class="view-header">
+            <div>
+              <h2>Announcements Management</h2>
+              <p style="color: var(--text-secondary); font-size: 13px;">Create, publish, edit, or remove church announcements in real time.</p>
+            </div>
+            <button id="btn-open-create-modal" class="btn-primary-small">
+              + New Announcement
+            </button>
+          </div>
+
+          <!-- Announcement Form Card (Inline / Modal) -->
+          <div id="announcement-form-card" class="content-card form-modal-card" style="display: none;">
+            <div class="content-card-header">
+              <h2 id="form-card-title">New Announcement</h2>
+              <button id="btn-close-form" class="btn-close-icon">&times;</button>
+            </div>
+            <form id="announcement-form">
+              <input type="hidden" id="form-announcement-id" value="">
+
+              <div class="form-group">
+                <label for="announcement-title-input">Announcement Title *</label>
+                <input type="text" id="announcement-title-input" class="form-control" placeholder="e.g., Annual Revival Service 2026" required>
+              </div>
+
+              <div class="form-group">
+                <label for="announcement-message-input">Announcement Message *</label>
+                <textarea id="announcement-message-input" class="form-control" rows="4" placeholder="Enter full announcement details for congregation members..." required></textarea>
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="announcement-published-input" style="width: 18px; height: 18px; accent-color: var(--primary-navy); cursor: pointer;">
+                <label for="announcement-published-input" style="margin-bottom: 0; cursor: pointer;">Publish immediately (visible in mobile app)</label>
+              </div>
+
+              <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" id="btn-cancel-form" class="btn-secondary-small">Cancel</button>
+                <button type="submit" id="btn-save-announcement" class="btn-primary-small">Save Announcement</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Announcements Table / Cards Container -->
+          <div class="content-card">
+            <div id="announcements-loading" style="text-align: center; padding: 40px 20px;">
+              <div class="spinner" style="margin: 0 auto; border-top-color: var(--primary-navy);"></div>
+              <p style="margin-top: 14px; color: var(--text-secondary); font-size: 14px;">Loading announcements from Firestore...</p>
+            </div>
+
+            <div id="announcements-error" class="alert-message alert-danger" style="display: none; margin: 16px;">
+              <span id="announcements-error-text">Failed to load announcements.</span>
+            </div>
+
+            <div id="announcements-empty" style="text-align: center; padding: 48px 20px; display: none;">
+              <svg style="width: 56px; height: 56px; fill: var(--text-muted); margin-bottom: 12px;" viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+              </svg>
+              <h3 style="font-size: 16px; color: var(--text-primary);">No Announcements Found</h3>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Click "+ New Announcement" above to create your first announcement.</p>
+            </div>
+
+            <div id="announcements-list-container" style="display: none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title & Message</th>
+                    <th>Created Date</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="announcements-table-body">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 4: VIDEO SERMONS MANAGEMENT ==================== -->
+        <div id="view-sermons" class="tab-view">
+          <div class="view-header">
+            <div>
+              <h2>Video Sermons Management</h2>
+              <p style="color: var(--text-secondary); font-size: 13px;">Upload and publish video sermons to the mobile app Sermons tab.</p>
+            </div>
+            <button id="btn-open-sermon-modal" class="btn-primary-small">
+              + New Video Sermon
+            </button>
+          </div>
+
+          <!-- Sermon Form Card (Modal) -->
+          <div id="sermon-form-card" class="content-card form-modal-card" style="display: none;">
+            <div class="content-card-header">
+              <h2 id="sermon-form-card-title">New Video Sermon</h2>
+              <button id="btn-close-sermon-form" class="btn-close-icon">&times;</button>
+            </div>
+            <form id="sermon-form">
+              <input type="hidden" id="form-sermon-id" value="">
+
+              <div class="form-group">
+                <label for="sermon-title-input">Sermon Title *</label>
+                <input type="text" id="sermon-title-input" class="form-control" placeholder="e.g., Unshakable Faith in Trying Times" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sermon-speaker-input">Preacher Name *</label>
+                <input type="text" id="sermon-speaker-input" class="form-control" value="Pastor Ambrose .E. Alum" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sermon-scripture-input">Scripture Reference (Optional)</label>
+                <input type="text" id="sermon-scripture-input" class="form-control" placeholder="e.g., Hebrews 11:1-6">
+              </div>
+
+              <div class="form-group">
+                <label for="sermon-duration-input">Duration (Optional)</label>
+                <input type="text" id="sermon-duration-input" class="form-control" placeholder="e.g., 35 mins">
+              </div>
+
+              <div class="form-group">
+                <label for="sermon-videourl-input">Video Stream URL or R2 Key (Optional)</label>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+                  <input type="text" id="sermon-videourl-input" class="form-control" placeholder="e.g. https://throne-sermons-api.workers.dev/api/stream-sermon?key=... or YouTube URL" style="flex: 1;">
+                </div>
+                <div style="background-color: var(--bg-muted); padding: 12px; border-radius: 8px; border: 1px dashed var(--border-color);">
+                  <label for="sermon-file-picker" style="font-size: 12px; font-weight: 600; color: var(--primary-navy); margin-bottom: 4px; display: block; cursor: pointer;">
+                    ⚡ Upload MP4 Video Directly to Cloudflare R2 (throne-sermons):
+                  </label>
+                  <input type="file" id="sermon-file-picker" accept="video/mp4,video/*" class="form-control" style="font-size: 12px; padding: 6px 10px; background: #fff;">
+                  <p id="sermon-upload-progress" style="font-size: 11px; color: var(--accent-gold); margin-top: 4px; display: none; font-weight: 600;"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sermon-description-input">Sermon Description (Optional)</label>
+                <textarea id="sermon-description-input" class="form-control" rows="3" placeholder="Enter sermon summary and spiritual takeaways..."></textarea>
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="sermon-published-input" style="width: 18px; height: 18px; accent-color: var(--primary-navy); cursor: pointer;" checked>
+                <label for="sermon-published-input" style="margin-bottom: 0; cursor: pointer;">Publish immediately (visible in mobile app)</label>
+              </div>
+
+              <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" id="btn-cancel-sermon-form" class="btn-secondary-small">Cancel</button>
+                <button type="submit" id="btn-save-sermon" class="btn-primary-small">Save Sermon</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sermons Table Container -->
+          <div class="content-card">
+            <div id="sermons-loading" style="text-align: center; padding: 40px 20px;">
+              <div class="spinner" style="margin: 0 auto; border-top-color: var(--primary-navy);"></div>
+              <p style="margin-top: 14px; color: var(--text-secondary); font-size: 14px;">Loading video sermons from Firestore...</p>
+            </div>
+
+            <div id="sermons-empty" style="text-align: center; padding: 48px 20px; display: none;">
+              <h3 style="font-size: 16px; color: var(--text-primary);">No Video Sermons Uploaded Yet</h3>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Click "+ New Video Sermon" above to add your first video sermon.</p>
+            </div>
+
+            <div id="sermons-list-container" style="display: none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title & Speaker</th>
+                    <th>Scripture & Duration</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sermons-table-body">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 5: ADMINISTRATORS MANAGEMENT ==================== -->
+        <div id="view-admins" class="tab-view">
+          <div class="view-header">
+            <div>
+              <h2>Authorized Administrators</h2>
+              <p style="color: var(--text-secondary); font-size: 13px;">View church administrators and manage active access status. To authorize a new admin, add their Auth UID in Firebase Console under the <code>admins</code> collection.</p>
+            </div>
+          </div>
+
+          <!-- Admins Table Container -->
+          <div class="content-card">
+            <div id="admins-loading" style="text-align: center; padding: 40px 20px;">
+              <div class="spinner" style="margin: 0 auto; border-top-color: var(--primary-navy);"></div>
+              <p style="margin-top: 14px; color: var(--text-secondary); font-size: 14px;">Loading administrators list from Firestore...</p>
+            </div>
+
+            <div id="admins-list-container" style="display: none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Administrator</th>
+                    <th>Firebase UID</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Access Control</th>
+                  </tr>
+                </thead>
+                <tbody id="admins-table-body">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 6: NOTIFICATION COMPOSER ==================== -->
+        <div id="view-notifications" class="tab-view">
+          <div class="view-header">
+            <div>
+              <h2>Push Notification Composer</h2>
+              <p style="color: var(--text-secondary); font-size: 13px;">Send push notifications to all subscribed mobile app members (Topic: <code>all_users</code>).</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <form id="notification-form">
+              <div class="form-group">
+                <label for="notif-title-input">Notification Title *</label>
+                <input type="text" id="notif-title-input" class="form-control" placeholder="e.g., Important Church Update" required>
+              </div>
+
+              <div class="form-group">
+                <label for="notif-message-input">Notification Body Message *</label>
+                <textarea id="notif-message-input" class="form-control" rows="3" placeholder="Enter short notification text to appear on user phone screen..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="notif-announcement-select">Associated Published Announcement (Optional)</label>
+                <select id="notif-announcement-select" class="form-control">
+                  <option value="">-- None (General Notification) --</option>
+                  <!-- Populated dynamically with published announcements -->
+                </select>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Tapping the notification in the app will open the selected announcement.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="notif-image-input">Notification Image URL (Optional)</label>
+                <input type="url" id="notif-image-input" class="form-control" placeholder="https://example.com/church-banner.jpg">
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Direct HTTPS image URL to expand as a big picture banner in the notification.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="worker-url-input">Cloudflare Worker Endpoint (Spark Serverless Relay)</label>
+                <input type="text" id="worker-url-input" class="form-control" placeholder="https://throne-app-fcm.workers.dev/api/send-notification">
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Secure Worker endpoint configured for sending push notifications via FCM HTTP v1.</p>
+              </div>
+
+              <div style="background-color: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+                <h4 style="color: #1E40AF; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Targeting Information</h4>
+                <p style="color: #1E3A8A; font-size: 13px; line-height: 1.5;">
+                  Push notifications will be broadcast to all congregation members who have enabled notifications in the mobile app. All app users subscribe automatically to the Firebase Cloud Messaging topic: <strong style="background: #DBEAFE; padding: 2px 6px; border-radius: 4px;">all_users</strong>.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" id="btn-send-push-notif" class="btn-primary-small">
+                  <span class="btn-text">Send Push Notification</span>
+                </button>
+                <button type="submit" id="btn-prepare-notif" class="btn-secondary-small">
+                  Prepare Manual Payload
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Notification Delivery & Payload Modal / Box -->
+          <div id="notif-output-card" class="content-card" style="display: none; border-left: 4px solid var(--accent-gold);">
+            <div class="content-card-header">
+              <h2 id="output-card-title">Notification Status & Payload</h2>
+              <span class="badge badge-gold" id="output-card-badge">Spark Tier Plan Compliance</span>
+            </div>
+
+            <div style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+              <div style="background-color: var(--bg-muted); padding: 14px; border-radius: 8px; margin-bottom: 16px;">
+                <strong style="color: var(--primary-navy); display: block; margin-bottom: 4px;">Title:</strong>
+                <span id="output-notif-title" style="font-weight: 600; color: var(--text-primary);">--</span>
+                <br>
+                <strong style="color: var(--primary-navy); display: block; margin-top: 8px; margin-bottom: 4px;">Body:</strong>
+                <span id="output-notif-body" style="color: var(--text-primary);">--</span>
+                <br>
+                <strong style="color: var(--primary-navy); display: block; margin-top: 8px; margin-bottom: 4px;">Data Payload (announcementId):</strong>
+                <code id="output-notif-id" style="background: #E2E8F0; padding: 2px 6px; border-radius: 4px;">none</code>
+                <br>
+                <strong style="color: var(--primary-navy); display: block; margin-top: 8px; margin-bottom: 4px;">Delivery Status / Message ID:</strong>
+                <code id="output-notif-status" style="background: #D1FAE5; color: #065F46; padding: 2px 6px; border-radius: 4px;">Prepared</code>
+              </div>
+
+              <div id="fcm-manual-instructions" style="background-color: #FEF3C7; border: 1px solid #FCD34D; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+                <h4 style="color: #92400E; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Security & Setup Guidance</h4>
+                <p style="color: #78350F; font-size: 12px; line-height: 1.5;">
+                  To maintain free Firebase Spark Plan compliance without exposing private server keys in browser JavaScript, direct sending connects to your secure Cloudflare Worker backend. You can also send campaigns manually via Firebase Console.
+                </p>
+                <h5 style="color: var(--primary-navy); font-size: 13px; font-weight: 700; margin-top: 10px; margin-bottom: 6px;">How to Send via Firebase Console:</h5>
+                <ol style="font-size: 12px; color: var(--text-secondary); padding-left: 20px; line-height: 1.8;">
+                  <li>Open <strong>Firebase Console</strong> → <strong>Messaging</strong> → <strong>Create campaign</strong> → <strong>Firebase Notification messages</strong>.</li>
+                  <li>Enter the Notification Title and Notification Text above.</li>
+                  <li>Under <strong>Target</strong>, select <strong>Topic</strong> and enter: <code style="background: #E2E8F0; padding: 2px 6px; border-radius: 4px;">all_users</code>.</li>
+                  <li>(Optional) Under <strong>Additional options</strong> → <strong>Custom data</strong>, add key: <code>announcementId</code> with value: <code id="output-notif-id-copy">--</code>.</li>
+                  <li>Click <strong>Review</strong> → <strong>Publish</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 7: ADMIN ACTIVITY LOGS ==================== -->
+        <div id="view-logs" class="tab-view">
+          <div class="view-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2>Admin Activity Logs</h2>
+              <p style="color: var(--text-secondary); font-size: 13px;">Real-time audit log of administrative actions performed across the church dashboard.</p>
+            </div>
+            <button id="btn-clear-logs" class="btn-secondary-small" style="display: none; color: #dc2626; border-color: #fca5a5; font-weight: 600;">
+              🗑️ Clear Activity Logs (Super Admin Only)
+            </button>
+          </div>
+
+          <div class="content-card">
+            <div id="logs-loading" style="text-align: center; padding: 40px 20px;">
+              <div class="spinner" style="margin: 0 auto; border-top-color: var(--primary-navy);"></div>
+              <p style="margin-top: 14px; color: var(--text-secondary); font-size: 14px;">Loading activity logs...</p>
+            </div>
+
+            <div id="logs-empty" style="text-align: center; padding: 48px 20px; display: none;">
+              <h3 style="font-size: 16px; color: var(--text-primary);">No Admin Activity Recorded Yet</h3>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Actions performed by administrators will appear here automatically in real time.</p>
+            </div>
+
+            <div id="logs-list-container" style="display: none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Administrator</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-table-body">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Firebase Compatibility SDK Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
